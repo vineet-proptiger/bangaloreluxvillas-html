@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════════
+# CLOUDFLARE PAGES HTTP CACHE-CONTROL & SECURITY HEADERS
+# ═══════════════════════════════════════════════════
+
+# Global Security Headers
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Images & Favicon Cached (30 Days + Stale-While-Revalidate)
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/favicon/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# CSS, Fonts & JS Cached (7 Days - Bump ?v= in HTML on edits)
+/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/*.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# config.js Revalidates Frequently (5 Min Cache) for Instant Price/Offer Updates
+/config.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=60
+
+# HTML Always Revalidates (Fresh Content + bfcache Enabled)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bangaloreluxuryvillas.co.in/penisula-park-elite/sitemap.xml
