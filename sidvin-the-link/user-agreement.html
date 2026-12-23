@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Agreement</title>
+  <meta
+    name="description"
+    content="User Agreement governing access to this website, inquiry submissions, communication consent, and informational disclaimers."
+  />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-mid: #1e293b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-border: rgba(37, 99, 235, 0.22);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 10px 40px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .ua-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ua-header-accent {
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--accent) 50%, var(--navy) 100%);
+    }
+
+    .ua-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ua-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .ua-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ua-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+    }
+
+    .ua-back-btn:hover {
+      background: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+    }
+
+    /* Hero */
+    .ua-hero {
+      position: relative;
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
+      color: #ffffff;
+      padding: clamp(44px, 7vw, 76px) 20px clamp(68px, 9vw, 96px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ua-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .ua-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .ua-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .ua-hero h1 {
+      margin: 0 0 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .ua-hero-subtitle {
+      margin: 0 auto 18px;
+      max-width: 600px;
+      font-size: clamp(14.5px, 2vw, 16px);
+      color: rgba(226, 232, 240, 0.85);
+      line-height: 1.65;
+    }
+
+    .ua-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.7);
+    }
+
+    .ua-breadcrumb a {
+      color: #93c5fd;
+    }
+
+    /* Main Container */
+    .ua-main {
+      max-width: 900px;
+      margin: -48px auto 0;
+      padding: 0 16px 64px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ua-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(24px, 5vw, 52px);
+    }
+
+    .ua-intro {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .ua-intro strong {
+      color: var(--navy);
+    }
+
+    /* Quick Nav */
+    .ua-toc {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ua-toc-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin: 0 0 12px;
+    }
+
+    .ua-toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ua-toc-list a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .ua-toc-list a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    .ua-section {
+      padding: 24px 0;
+      border-bottom: 1px solid #f1f5f9;
+      scroll-margin-top: 90px;
+    }
+
+    .ua-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 8px;
+    }
+
+    .ua-section h2 {
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(17px, 2.3vw, 20px);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .ua-num {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ua-body {
+      padding-left: 42px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .ua-body p {
+      margin: 0 0 12px;
+    }
+
+    .ua-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ua-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ua-list li {
+      position: relative;
+      padding-left: 20px;
+      line-height: 1.68;
+    }
+
+    .ua-list li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Highlight box */
+    .ua-callout {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .ua-callout strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 640px) {
+      .ua-header-inner {
+        height: 60px;
+        padding: 0 14px;
+      }
+
+      .ua-brand {
+        font-size: 14px;
+      }
+
+      .ua-brand-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .ua-back-btn {
+        padding: 7px 14px;
+        font-size: 12px;
+      }
+
+      .ua-body {
+        padding-left: 0;
+      }
+
+      .ua-section h2 {
+        gap: 10px;
+      }
+
+      .ua-intro {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="ua-header">
+    <div class="ua-header-accent"></div>
+    <div class="ua-header-inner">
+      <div class="ua-brand">
+        <span class="ua-brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </span>
+        <span>Legal &amp; Compliance</span>
+      </div>
+
+      <a href="index.html" class="ua-back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="ua-hero">
+    <div class="ua-hero-inner">
+      <div class="ua-badge">Website Terms &amp; Consent</div>
+      <h1>User Agreement</h1>
+      <p class="ua-hero-subtitle">
+        Please read these terms carefully before browsing this website, submitting an inquiry, or requesting project information.
+      </p>
+      <div class="ua-breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>User Agreement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="ua-main">
+    <article class="ua-card">
+
+      <div class="ua-intro">
+        <strong>Overview:</strong> By accessing, viewing, or interacting with this website and submitting your details through any inquiry form, you acknowledge that you have read, understood, and agreed to be bound by this User Agreement along with our <a href="privacy-policy.html"><strong>Privacy Policy</strong></a>.
+      </div>
+
+      <!-- Quick Navigation -->
+      <nav class="ua-toc" aria-label="Agreement sections">
+        <p class="ua-toc-title">Quick Navigation</p>
+        <div class="ua-toc-list">
+          <a href="#acceptance">1. Acceptance</a>
+          <a href="#informational">2. Informational Purpose</a>
+          <a href="#communication">3. Communication Consent</a>
+          <a href="#accuracy">4. Accuracy of Details</a>
+          <a href="#disclaimers">5. Pricing &amp; Visuals</a>
+          <a href="#ip">6. Intellectual Property</a>
+          <a href="#liability">7. Liability</a>
+          <a href="#privacy">8. Privacy</a>
+        </div>
+      </nav>
+
+      <!-- Section 1 -->
+      <section class="ua-section" id="acceptance">
+        <h2><span class="ua-num">1</span> Acceptance of Terms</h2>
+        <div class="ua-body">
+          <p>
+            This User Agreement governs your access to and use of this website, including all pages, inquiry forms, downloadable materials, brochures, floor plans, pricing guides, and digital communications offered through it.
+          </p>
+          <p>
+            By continuing to access this website or submitting any inquiry, you confirm that you have voluntarily read and accepted this agreement. If you do not agree with any part of these terms, please discontinue using the website and refrain from submitting your personal or contact information.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="ua-section" id="informational">
+        <h2><span class="ua-num">2</span> Informational Purpose &amp; No Binding Offer</h2>
+        <div class="ua-body">
+          <p>
+            All content published on this website is provided strictly for general informational and marketing awareness purposes. Nothing on this website constitutes a legal offer, solicitation, warranty, or binding contract for sale, allotment, or investment.
+          </p>
+          <p>
+            Final terms, specifications, allotment conditions, and payment obligations are governed solely by the formal Agreement for Sale or official booking documents executed directly with the respective developer.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="ua-section" id="communication">
+        <h2><span class="ua-num">3</span> Communication &amp; Marketing Consent</h2>
+        <div class="ua-body">
+          <p>
+            By submitting your contact details, you agree to be contacted regarding your inquiry, requested property information, and related assistance through <strong>Phone Calls, SMS, Email, or WhatsApp</strong>, subject to applicable laws and telecom regulations.
+          </p>
+          <ul class="ua-list">
+            <li>Promotional communications will be sent only where the required consent and regulatory conditions are satisfied.</li>
+            <li>You may withdraw your marketing consent at any time through the available opt-out mechanism.</li>
+            <li>Your inquiry-related communications and promotional communications will be handled in accordance with applicable TRAI regulations and your communication preferences.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="ua-section" id="accuracy">
+        <h2><span class="ua-num">4</span> User Responsibilities &amp; Accurate Information</h2>
+        <div class="ua-body">
+          <p>When using this website or filling out any form, you agree to:</p>
+          <ul class="ua-list">
+            <li>Provide accurate, current, and complete information belonging to you or with proper authorisation.</li>
+            <li>Use the website only for lawful purposes and in a manner that does not disrupt, damage, or compromise site functionality or security.</li>
+            <li>Not submit automated spam, malicious code, misleading inquiries, or attempt unauthorised access to website systems.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="ua-section" id="disclaimers">
+        <h2><span class="ua-num">5</span> Pricing, Availability, Plans &amp; Visuals Disclaimer</h2>
+        <div class="ua-body">
+          <ul class="ua-list">
+            <li>All prices, offers, payment plans, and inventory availability displayed on the website are indicative, subject to change without prior notice, and may exclude applicable statutory taxes, registration charges, and other fees.</li>
+            <li>Images, renders, artistic impressions, layouts, amenities, and dimensions shown are for illustrative and representational purposes only and may differ from the final delivered product.</li>
+            <li>Where applicable, project details are governed by registrations and disclosures made under the <strong>Real Estate (Regulation and Development) Act, 2016 (RERA)</strong>. Visitors are advised to independently verify approvals, registration numbers, timelines, specifications, and terms on the official state RERA portal and with the official sales office before making any decision.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section class="ua-section" id="ip">
+        <h2><span class="ua-num">6</span> Intellectual Property Rights</h2>
+        <div class="ua-body">
+          <p>
+            All text, graphics, visual layouts, designs, icons, photographs, and downloadable documents appearing on this website are protected by applicable copyright, trademark, and intellectual property laws and remain the property of their respective owners.
+          </p>
+          <p>
+            You may view and use the content solely for personal, non-commercial evaluation. Reproducing, copying, modifying, distributing, or republishing any material without prior written permission is prohibited.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section class="ua-section" id="liability">
+        <h2><span class="ua-num">7</span> Limitation of Liability &amp; Authorised Partner Role</h2>
+        <div class="ua-body">
+          <p>
+            Where applicable, this website is operated solely by an authorised marketing or channel partner acting as an independent facilitator for project discovery, inquiries, and site-visit coordination. The authorised partner is not the developer, legal owner, or promoter of the property, does not issue allotment letters or execute sale agreements, and does not collect booking or transaction payments on its own behalf unless expressly authorised in writing by the developer.
+          </p>
+          <p>
+            While reasonable efforts are made to keep displayed details updated, no warranty is made regarding uninterrupted availability, completeness, or absolute accuracy of third-party or preliminary information. To the fullest extent permitted by law, the website operators and authorised representatives shall not be liable for any direct, indirect, incidental, or consequential loss arising from reliance on website content, temporary downtime, or external links.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 8 -->
+      <section class="ua-section" id="privacy">
+        <h2><span class="ua-num">8</span> Privacy &amp; Data Protection</h2>
+        <div class="ua-body">
+          <p>
+            Your personal data is collected only on a voluntary basis when you submit an inquiry or interact with this website, and is processed solely for responding to your request, coordinating site visits, providing requested project information, and improving website functionality, in accordance with our <a href="privacy-policy.html"><strong>Privacy Policy</strong></a> and applicable Indian data protection laws.
+          </p>
+          <p>
+            Information submitted by you may be shared strictly with the respective developer or authorised representatives on a need-to-know basis to fulfil your inquiry. We do not sell your personal information to unaffiliated third parties. You retain the right to withdraw consent, or request correction or deletion of your personal data, as detailed in our <a href="privacy-policy.html"><strong>Privacy Policy</strong></a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 9 -->
+      <section class="ua-section" id="third-party">
+        <h2><span class="ua-num">9</span> Third-Party Links &amp; Services</h2>
+        <div class="ua-body">
+          <p>
+            This website may contain links to third-party platforms such as maps, messaging apps, or external information portals. These links are provided solely for convenience. We do not control or endorse the content, availability, or privacy practices of external websites.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 10 -->
+      <section class="ua-section" id="updates">
+        <h2><span class="ua-num">10</span> Modifications &amp; Governing Law</h2>
+        <div class="ua-body">
+          <p>
+            This User Agreement may be revised or updated periodically without prior notice to reflect legal, regulatory, or operational updates. Continued use of this website after any revision constitutes acceptance of the updated agreement.
+          </p>
+          <div class="ua-callout">
+            <strong>Governing Law &amp; Jurisdiction:</strong> This User Agreement shall be governed by and construed in accordance with the applicable laws of India, including relevant real estate, data protection, and digital communication regulations. Any disputes arising out of or relating to this agreement or use of this website shall be subject to the exclusive jurisdiction of the competent courts having territorial jurisdiction over the principal place of business of the website operator or the location of the inquired property, as applicable under law.
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+</body>
+</html>
