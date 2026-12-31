@@ -182,7 +182,7 @@ $content = [
         'heading'  => 'Virtual site visit',
         'sub'      => PROJECT_NAME . ', ' . PROJECT_TAGLINE,
         'points'   => [
-            ['num' => '01', 'text' => 'Guided video call with a UniFit advisor'],
+            ['num' => '01', 'text' => 'Guided video call with a property advisor'],
             ['num' => '02', 'text' => 'Renders, location and expected prices walked through'],
             ['num' => '03', 'text' => 'Pick a slot that suits you'],
         ],
@@ -191,7 +191,7 @@ $content = [
 
     // Footer Content
     'footer' => [
-        'copyright'   => '© ' . date('Y') . ' UniFit India',
+        'copyright'   => '© ' . date('Y') . ' ' . PROJECT_NAME,
         'disclaimer'  => 'This website is managed by an authorised real estate channel partner. It is not the official website of ' . DEVELOPER_NAME . '. "' . PROJECT_NAME . '" is a descriptive name. Project details are indicative and subject to the developer\'s official launch documents.',
         'notice'      => '',
         'price_note'  => '',
