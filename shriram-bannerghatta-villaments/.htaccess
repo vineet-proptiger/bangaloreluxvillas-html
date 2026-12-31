@@ -1,0 +1,25 @@
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve dynamic sitemap and robots via PHP
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^robots\.txt$ robots.php [L]
+
+  # Clean URL for Privacy Policy
+  RewriteRule ^privacy-policy/?$ privacy-policy.php [L]
+
+  # Block direct web access to internal PHP files and includes folder
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^(config|content|form)\.php$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
