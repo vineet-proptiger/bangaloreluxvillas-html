@@ -62,7 +62,7 @@
             $priceAmount = $priceParts[0] ?? PROJECT_PRICE;
             $priceSuffix = $priceParts[1] ?? '';
           ?>
-          <p class="mt-1 text-[28px] font-semibold leading-tight text-brand"><span class="price-blink"><?= e($priceAmount) ?></span><?= $priceSuffix !== '' ? ' ' . e($priceSuffix) : '' ?></p>
+          <p class="mt-1 text-[28px] font-semibold leading-tight text-brand"><?= e($priceAmount) ?><?= $priceSuffix !== '' ? ' ' . e($priceSuffix) : '' ?></p>
           <p class="mt-0.5 text-[16px] text-ink-mute">Expected Starting Price</p>
         </div>
 
@@ -75,11 +75,6 @@
             <?= e($content['hero']['secondary_cta']) ?>
           </button>
         </div>
-
-        <p class="mt-3 flex items-center justify-center gap-1.5 text-[16px] font-medium text-brand">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          Free cab facility for site visit
-        </p>
       </div>
     </div>
 
@@ -106,7 +101,7 @@
               <?= e($stat['label']) ?>
             </dt>
             <?php $isPriceStat = stripos($stat['label'], 'price') !== false; ?>
-            <dd class="mt-1 text-[16px] font-semibold leading-[20px] text-white <?= $isPriceStat ? 'price-blink' : '' ?>" <?= $isPriceStat ? 'style="font-size:21px;line-height:24px;white-space:nowrap;"' : '' ?>>
+            <dd class="mt-1 text-[16px] font-semibold leading-[20px] text-white" <?= $isPriceStat ? 'style="font-size:21px;line-height:24px;white-space:nowrap;"' : '' ?>>
               <?= e($stat['value']) ?>
             </dd>
           </div>
