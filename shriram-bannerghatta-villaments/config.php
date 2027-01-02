@@ -11,8 +11,8 @@ define('PROJECT_SHORT_NAME', 'Bannerghatta Villament');
 define('DEVELOPER_NAME', 'Shriram Properties');
 define('PROJECT_TAGLINE', 'Bannerghatta Road, South Bangalore');
 define('PROJECT_LOCATION', 'Bannerghatta Road, Bangalore');
-define('PROJECT_CONFIG', '4 & 5 BHK Villaments');
-define('PROJECT_STATUS', 'Pre-Launch');
+define('PROJECT_CONFIG', 'Luxe 4 & 5 BHK Villaments');
+define('PROJECT_STATUS', 'EOI Window Opens');
 define('PROJECT_PRICE', '₹3.25 Cr* Onwards');
 define('RERA_NO', 'Coming Soon');
 

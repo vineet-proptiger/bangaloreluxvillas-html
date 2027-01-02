@@ -146,10 +146,22 @@ window.isTestMode = function() {
   return testVal.toLowerCase() === 'submit' || testVal.toLowerCase() === 'true' || debugVal.toLowerCase() === 'test';
 }
 
+// Scope attribution cookie per project so different slugs on the same domain never leak UTMs/URLs to each other.
+window.getTrackingCookieName = function() {
+  const pid = (typeof window !== 'undefined' && window.PROJECT_ID) ? String(window.PROJECT_ID).trim() : '';
+  if (pid) return 'rs_lead_tracking_data_' + pid.replace(/[^a-zA-Z0-9_-]/g, '');
+  const seg = (typeof window !== 'undefined' && window.location && window.location.pathname)
+    ? window.location.pathname.split('/').filter(Boolean)[0] || 'root'
+    : 'root';
+  return 'rs_lead_tracking_data_' + seg.replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
 // Save the first valid tracked landing URL for one day (Google Ads GCLID/GBRAID/WBRAID, Meta FBCLID, and UTMs).
 // Plain domain visits without campaign identifiers and test/debug URLs never create or replace it.
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-  const existingCookie = window.getTrackingCookie('rs_lead_tracking_data');
+  const cookieName = window.getTrackingCookieName();
+  const currentProjectId = window.PROJECT_ID ? String(window.PROJECT_ID).trim() : '';
+  const existingCookie = window.getTrackingCookie(cookieName);
   const hasAdTracking = Boolean(
     window.getParam('gclid') ||
     window.getParam('fbclid') ||
@@ -162,19 +174,22 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     const trackingData = window.collectTrackingData();
     const currentDomain = window.location.hostname.toLowerCase();
     trackingData.tracking_domain = currentDomain;
+    trackingData.tracking_project_id = currentProjectId;
 
     let existingData = null;
     if (existingCookie) {
       try { existingData = JSON.parse(decodeURIComponent(existingCookie)); } catch (e) {}
     }
 
-    // A valid, unexpired cookie from this domain is the first-touch record.
-    // Older cookies without tracking_domain are host-only cookies too, so keep them.
+    // A valid, unexpired cookie from this domain & project is the first-touch record.
     const savedDomain = existingData && existingData.tracking_domain
       ? String(existingData.tracking_domain).toLowerCase()
       : currentDomain;
-    if (!existingData || savedDomain !== currentDomain) {
-      window.setTrackingCookie('rs_lead_tracking_data', encodeURIComponent(JSON.stringify(trackingData)), 7);
+    const savedProjectId = existingData && existingData.tracking_project_id
+      ? String(existingData.tracking_project_id).trim()
+      : '';
+    if (!existingData || savedDomain !== currentDomain || savedProjectId !== currentProjectId) {
+      window.setTrackingCookie(cookieName, encodeURIComponent(JSON.stringify(trackingData)), 7);
     }
   }
 }
@@ -182,12 +197,22 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 // Function called by form-integration.js on form submit
 window.buildTrackingFields = function () {
   let finalTrackingData = {};
+  const cookieName = window.getTrackingCookieName();
+  const currentProjectId = window.PROJECT_ID ? String(window.PROJECT_ID).trim() : '';
   
-  // Load data from cookie (First-click attribution)
-  const cookieData = window.getTrackingCookie('rs_lead_tracking_data');
+  // Load data from project-scoped cookie (First-click attribution)
+  const cookieData = window.getTrackingCookie(cookieName);
   if (cookieData) {
     try {
-      finalTrackingData = JSON.parse(decodeURIComponent(cookieData));
+      const parsed = JSON.parse(decodeURIComponent(cookieData));
+      const savedProjectId = parsed && parsed.tracking_project_id
+        ? String(parsed.tracking_project_id).trim()
+        : '';
+      if (parsed && savedProjectId === currentProjectId) {
+        finalTrackingData = parsed;
+      } else {
+        finalTrackingData = window.collectTrackingData();
+      }
     } catch (e) {
       console.error("Error parsing tracking cookie", e);
       finalTrackingData = window.collectTrackingData(); // fallback

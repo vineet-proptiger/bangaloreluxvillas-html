@@ -26,15 +26,15 @@ $content = [
         'subtitle' => PROJECT_CONFIG,
         'caption'  => '',
         'stats'    => [
-            ['label' => 'Land parcel', 'value' => '5 Acres'],
-            ['label' => 'Launch date', 'value' => 'January 2027'],
-            ['label' => 'Price',       'value' => '₹3.25 Cr*'],
+            ['label' => 'Land Parcel', 'value' => '5 Acres'],
+            ['label' => 'Possession', 'value' => 'Exp.Jan 2031'],
+            ['label' => 'Status',       'value' => 'Pre-Launch'],
         ],
         // Check-circle bullets: add/remove any line here, it reflects automatically!
         'check_points' => [
-            'Pre-Launch villament community on <strong>Bannerghatta Road, South Bangalore</strong>',
-            '4 & 5 BHK villaments on a <strong>5-acre landscaped parcel</strong>',
-            'Natural light, cross-ventilation & <strong>privacy of a villa</strong>',
+            'Launching Villaments off Bannerghatta',
+            'Villa-Like Privacy & Amenities',
+            'Close to NICE Rd, IT Hubs & Pink Line',
         ],
         'primary_cta'   => 'Request brochure',
         'secondary_cta' => 'Get price details',
